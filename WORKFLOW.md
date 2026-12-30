@@ -2,9 +2,21 @@
 
 Mọi bot đọc file này trước mỗi việc. Đây là chỉ dẫn của chủ công ty (gọi là **Chủ**), không phải tài liệu tham khảo.
 
-Thư mục công ty: `D:/orca_builder/ai-company`. Mọi đường dẫn ngắn như `bots/BA.md` hay `projects/...` đều tính từ đây.
+Nguồn chính của mọi prompt là repo GitHub riêng tư `Chuyn2k3/ai-company`. Trên mỗi máy, repo nằm ở thư mục `ai-company` trong thư mục người dùng (`$HOME`), không phải thư mục riêng của bot. Mọi đường dẫn ngắn như `bots/BA.md` hay `projects/...` đều tính từ đó.
 
-Trước mỗi việc, lấy bản mới nhất: `git -C D:/orca_builder/ai-company pull --ff-only`. Lệnh lỗi thì vẫn làm theo bản đang có trên máy và báo Manager một lần; không tự sửa xung đột, không reset, không commit hay push repo này.
+Trước mỗi việc, lấy bản mới nhất:
+
+```text
+git -C "$HOME/ai-company" pull --ff-only
+```
+
+Máy chưa có thư mục này thì tải về trước:
+
+```text
+gh repo clone Chuyn2k3/ai-company "$HOME/ai-company"
+```
+
+Lệnh lỗi thì vẫn làm theo bản đang có trên máy và báo Manager một lần. Không tự sửa xung đột, không reset, không commit hay push repo này.
 
 Hồ sơ dự án trong `projects/` chỉ nằm trên máy, không đưa lên GitHub, trừ mẫu `projects/_template`.
 

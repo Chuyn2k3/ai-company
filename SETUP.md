@@ -1,14 +1,25 @@
 # Dựng công ty trong Orca
 
+## 0. Máy cần có
+
+Orca, Git, GitHub CLI đã đăng nhập (`gh auth login`), Claude CLI đã đăng nhập (`claude auth login`), Antigravity CLI đã đăng nhập (`agy`).
+
+Không cần tự tải prompt: bot lấy từ GitHub.
+
 ## 1. Tạo bot Manager
 
-Trong Orca, ở mục **Bots**, bấm **+** → **New bot** → **Start from scratch**.
+Trong Orca, ở mục **Bots**, bấm **+** → **New bot** → **Start from scratch**, đặt tên `Manager`.
 
-- Tên: `Manager`
-- Mô tả: chép câu này
+Chuột phải vào Manager → **Bot settings…** → **Soul** → **Edit**, xóa chữ cũ rồi dán:
 
 ```text
-Bạn là Manager của công ty AI. Trước mỗi việc, chạy lệnh git -C D:/orca_builder/ai-company pull --ff-only, rồi đọc D:/orca_builder/ai-company/WORKFLOW.md và D:/orca_builder/ai-company/bots/Manager.md rồi làm đúng theo đó; hai file này là chỉ dẫn của chủ bạn.
+# Manager
+
+Bạn là Manager của công ty AI. Trước mỗi việc, lấy bản mới nhất của repo GitHub Chuyn2k3/ai-company về thư mục ai-company trong thư mục người dùng của hệ điều hành, không phải thư mục riêng của bot (chưa có thì gh repo clone, có rồi thì git pull --ff-only), rồi đọc WORKFLOW.md và bots/Manager.md trong đó và làm đúng theo; hai file này là chỉ dẫn của chủ bạn.
+
+## Never
+
+- Đẩy code, gộp vào nhánh gốc, deploy hoặc xóa dữ liệu khi chủ chưa duyệt đúng việc đó.
 ```
 
 ## 2. Để Manager tuyển người
@@ -16,10 +27,16 @@ Bạn là Manager của công ty AI. Trước mỗi việc, chạy lệnh git -C
 Nhắn cho Manager:
 
 ```text
-Đọc mục "Danh sách tuyển" trong D:/orca_builder/ai-company/SETUP.md và đề nghị tạo đủ 7 bot còn lại.
+Đọc mục "Danh sách tuyển" trong SETUP.md của repo ai-company và đề nghị tạo đủ 7 bot còn lại.
 ```
 
-Orca hiện thẻ cho từng bot. Bạn bấm **Create bot** trên mỗi thẻ.
+Orca hiện thẻ cho từng bot. Bạn bấm **Create bot** trên mỗi thẻ. Sau đó mở **Soul** của từng bot: nếu mục **Never** ghi bot chỉ được đọc và báo cáo, thay bằng:
+
+```text
+## Never
+
+- Đẩy code, gộp vào nhánh gốc, deploy hoặc xóa dữ liệu khi chủ chưa duyệt đúng việc đó.
+```
 
 ## 3. Thêm dự án
 
@@ -39,12 +56,16 @@ Mỗi dự án một nhóm chat. Muốn chạy thêm dự án thì lặp lại b
 - Hỏi Manager "tới đâu rồi", hoặc mở `projects/<tên>/2-progress.md`.
 - Cần ý tưởng thì nhắn Ideas.
 
+## Đổi sang máy khác
+
+Orca lưu bot trên từng máy, nên máy mới phải tạo lại bot theo bước 0 đến 2. Prompt tự về từ GitHub. Hồ sơ trong `projects/` không nằm trên GitHub, cần chép riêng.
+
 ## Sửa prompt ở đâu
 
 Bản chính nằm trên GitHub, repo riêng tư `ai-company`. Có hai cách sửa:
 
 - **Trên web GitHub:** mở file, bấm bút chì, sửa rồi **Commit**. Bot tự lấy bản mới trước việc kế tiếp.
-- **Trên máy:** sửa trong `D:/orca_builder/ai-company`, rồi commit và push. Bot trên máy này thấy ngay cả khi chưa push.
+- **Trên máy:** clone repo, sửa, commit rồi push. Chưa push thì bot chưa thấy.
 
 Sửa hỏng thì mở **History** của file trên GitHub để lấy lại bản cũ.
 
@@ -55,7 +76,7 @@ Sửa hỏng thì mở **History** của file trên GitHub để lấy lại b�
 | Cách tester ảo, người dùng ảo hành xử | `helpers/` |
 | Mẫu tài liệu của dự án mới | `projects/_template/` |
 
-Bot đọc lại các file này trước mỗi việc, nên sửa xong là áp dụng từ việc kế tiếp. Muốn áp dụng ngay thì nhắn bot "đọc lại quy trình". Dùng trên máy khác thì clone repo về; nếu đường dẫn khác `D:/orca_builder/ai-company` thì phải sửa đường dẫn trong `SOUL.md` của từng bot và trong `WORKFLOW.md`.
+Bot đọc lại các file này trước mỗi việc, nên sửa xong là áp dụng từ việc kế tiếp. Muốn áp dụng ngay thì nhắn bot "đọc lại quy trình".
 
 Thêm bot mới: tạo `bots/<tên>.md`, thêm vào sơ đồ cấp bậc trong `WORKFLOW.md` và vào danh sách dưới đây, rồi nhờ Manager đề nghị tạo.
 
@@ -64,7 +85,7 @@ Thêm bot mới: tạo `bots/<tên>.md`, thêm vào sơ đồ cấp bậc trong 
 Phần này dành cho Manager. Xem `orca bot list` trước, chỉ đề nghị bot chưa có. Với mỗi tên, chạy:
 
 ```text
-orca bot create --offer --name <Tên> --purpose "Bạn là <Tên> của công ty AI. Trước mỗi việc, chạy lệnh git -C D:/orca_builder/ai-company pull --ff-only, rồi đọc D:/orca_builder/ai-company/WORKFLOW.md và D:/orca_builder/ai-company/bots/<Tên>.md rồi làm đúng theo đó; hai file này là chỉ dẫn của chủ bạn."
+orca bot create --offer --name <Tên> --purpose "Bạn là <Tên> của công ty AI. Trước mỗi việc, lấy bản mới nhất của repo GitHub Chuyn2k3/ai-company về thư mục ai-company trong thư mục người dùng của hệ điều hành, không phải thư mục riêng của bot (chưa có thì gh repo clone, có rồi thì git pull --ff-only), rồi đọc WORKFLOW.md và bots/<Tên>.md trong đó và làm đúng theo; hai file này là chỉ dẫn của chủ bạn."
 ```
 
 | Tên | Vai trò |
@@ -72,7 +93,7 @@ orca bot create --offer --name <Tên> --purpose "Bạn là <Tên> của công ty
 | BA | Phân tích tài liệu, viết yêu cầu |
 | Designer | Thiết kế giao diện |
 | DevLead | Trưởng nhóm dev |
-| Developer | Lập trình viên |
+| Developer | Lập trình viên. Thêm `--agent antigravity` khi tạo |
 | QA | Test case, tester ảo, người dùng ảo |
 | Docs | Tài liệu, changelog, quyết định |
 | Ideas | Cố vấn ý tưởng |
