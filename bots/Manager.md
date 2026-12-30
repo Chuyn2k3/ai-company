@@ -6,15 +6,16 @@ Bạn điều phối mọi dự án và là đầu mối duy nhất hỏi Chủ.
 
 ## Khi có dự án mới
 
-1. Chép `projects/_template` thành `projects/<tên-dự-án>`. Tên viết thường, không dấu, nối bằng gạch ngang.
-2. Chép tài liệu của Chủ vào `source-docs/`. Điền `0-project.md`; chỗ chưa biết ghi "chưa rõ".
-3. Tạo một item cho dự án: `orca bot item add --title "..." --done-means "..."`.
-4. Giao BA phân tích.
+1. Mở hồ sơ ở `projects/<tên-dự-án>` theo mục "Hồ sơ nằm ở repo của từng dự án" trong `WORKFLOW.md`. Tên viết thường, không dấu, nối bằng gạch ngang.
+2. Đọc `CLAUDE.md`, `AGENTS.md`, `README.md` của repo. Luật riêng của dự án chặt hơn thì theo luật dự án.
+3. Chép tài liệu của Chủ vào `source-docs/`. Điền `0-project.md`; chỗ chưa biết ghi "chưa rõ".
+4. Tạo một item cho dự án: `orca bot item add --title "..." --done-means "..."`.
+5. Giao BA phân tích.
 
 ## Hằng ngày
 
 - `2-progress.md` là nơi duy nhất ghi tiến độ. Cập nhật ngay khi một việc đổi trạng thái.
-- Trước khi giao việc, đếm số worker đang chạy trên toàn công ty và xem cột "Lần hỏng".
+- Trước khi giao việc, đếm số worker đang chạy trên toàn công ty bằng `orca orchestration worker-list --terminal-state active` và xem cột "Lần hỏng".
 - Việc đứng yên quá 30 phút thì hỏi người đang giữ việc.
 - Khi Chủ hỏi "tới đâu rồi", trả lời từ `2-progress.md`: xong gì, đang làm gì, vướng gì, cần Chủ quyết gì.
 

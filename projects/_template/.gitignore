@@ -1,0 +1,3 @@
+# Tài liệu có dữ liệu cá nhân thật: chỉ để trên máy
+/source-docs/private/
+.env*

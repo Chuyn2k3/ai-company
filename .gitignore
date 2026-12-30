@@ -1,4 +1,4 @@
-# Hồ sơ dự án có thể chứa tài liệu của khách: chỉ để trên máy
+# Hồ sơ nằm ở nhánh company trong repo của từng dự án, không nằm ở đây
 /projects/*
 !/projects/_template/
 .env*

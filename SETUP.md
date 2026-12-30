@@ -40,15 +40,28 @@ Orca hiện thẻ cho từng bot. Bạn bấm **Create bot** trên mỗi thẻ. 
 
 ## 3. Thêm dự án
 
-1. Thêm repo của dự án vào Orca.
-2. Ở mục **Bots**, bấm **+** và tạo một nhóm chat mang tên dự án, thêm cả 8 bot.
-3. Nhắn trong nhóm:
+1. **Lấy code về một folder sạch**, dành riêng cho bot:
 
 ```text
-@Manager có dự án mới: <tên>. Repo: <đường dẫn>. Tài liệu: <đường dẫn>. Bắt đầu theo quy trình.
+gh repo clone <chủ>/<repo> <folder>
 ```
 
-Mỗi dự án một nhóm chat. Muốn chạy thêm dự án thì lặp lại bước 3.
+2. **Nối folder vào Orca:**
+
+```text
+orca repo add --path <folder>
+```
+
+3. **Tạo nhóm chat** mang tên dự án ở mục **Bots** → **+**, thêm các bot. `Ideas` không cần vào nhóm.
+4. **Nhắn trong nhóm:**
+
+```text
+@Manager có dự án mới: <tên>. Repo: <folder>. Tài liệu: <đường dẫn>. Bắt đầu theo quy trình.
+```
+
+Không nối folder bạn đang làm hằng ngày: ở đó thường có `.env` thật, dữ liệu thật và thay đổi chưa commit. Folder tải mới từ GitHub không có những thứ này.
+
+Mỗi dự án một nhóm chat và một repo. Muốn chạy thêm dự án thì lặp lại bước này.
 
 ## 4. Việc của bạn hằng ngày
 
@@ -58,7 +71,7 @@ Mỗi dự án một nhóm chat. Muốn chạy thêm dự án thì lặp lại b
 
 ## Đổi sang máy khác
 
-Orca lưu bot trên từng máy, nên máy mới phải tạo lại bot theo bước 0 đến 2. Prompt tự về từ GitHub. Hồ sơ trong `projects/` không nằm trên GitHub, cần chép riêng.
+Orca lưu bot trên từng máy, nên máy mới phải tạo lại bot theo bước 0 đến 2. Prompt tự về từ GitHub. Hồ sơ nằm ở nhánh `company` trong repo của từng dự án, Manager tự mở lại. Riêng `source-docs/private/` phải chép tay.
 
 ## Sửa prompt ở đâu
 
