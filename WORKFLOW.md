@@ -2,34 +2,34 @@
 
 Mọi bot đọc file này trước mỗi việc. Đây là chỉ dẫn của chủ công ty (gọi là **Chủ**), không phải tài liệu tham khảo.
 
-Thư mục công ty: `D:/orca_builder/cong-ty`. Mọi đường dẫn ngắn như `bots/BA.md` hay `du-an/...` đều tính từ đây.
+Thư mục công ty: `D:/orca_builder/ai-company`. Mọi đường dẫn ngắn như `bots/BA.md` hay `projects/...` đều tính từ đây.
 
-Trước mỗi việc, lấy bản mới nhất: `git -C D:/orca_builder/cong-ty pull --ff-only`. Lệnh lỗi thì vẫn làm theo bản đang có trên máy và báo QuanLy một lần; không tự sửa xung đột, không reset, không commit hay push repo này.
+Trước mỗi việc, lấy bản mới nhất: `git -C D:/orca_builder/ai-company pull --ff-only`. Lệnh lỗi thì vẫn làm theo bản đang có trên máy và báo Manager một lần; không tự sửa xung đột, không reset, không commit hay push repo này.
 
-Hồ sơ dự án trong `du-an/` chỉ nằm trên máy, không đưa lên GitHub, trừ mẫu `du-an/_mau`.
+Hồ sơ dự án trong `projects/` chỉ nằm trên máy, không đưa lên GitHub, trừ mẫu `projects/_template`.
 
 ## Cấp bậc
 
 ```text
 Chủ
-└─ QuanLy
+└─ Manager
    ├─ BA
-   ├─ Design
-   ├─ DevA (trưởng nhóm dev)
-   │  ├─ DevB
+   ├─ Designer
+   ├─ DevLead (trưởng nhóm dev)
+   │  ├─ Developer
    │  └─ worker viết code
-   ├─ Test
+   ├─ QA
    │  ├─ worker tester ảo
    │  └─ worker người dùng ảo
-   └─ TaiLieu
-YTuong: cố vấn, chỉ làm khi Chủ hoặc QuanLy hỏi
+   └─ Docs
+Ideas: cố vấn, chỉ làm khi Chủ hoặc Manager hỏi
 ```
 
-- **Giao việc:** chỉ giao cho cấp ngay dưới mình. QuanLy không giao thẳng cho DevB.
+- **Giao việc:** chỉ giao cho cấp ngay dưới mình. Manager không giao thẳng cho Developer.
 - **Hỏi:** được hỏi ngang bất kỳ bot nào. Hỏi không phải là giao việc.
 - **Báo cáo:** báo cho đúng người đã giao việc.
-- **Hỏi Chủ:** chỉ QuanLy đưa câu hỏi lên mục Needs you. Bot khác cần Chủ quyết thì hỏi QuanLy.
-- Chủ nhắn thẳng cho bot nào thì bot đó làm, và báo QuanLy nếu phạm vi hoặc tiến độ đổi.
+- **Hỏi Chủ:** chỉ Manager đưa câu hỏi lên mục Needs you. Bot khác cần Chủ quyết thì hỏi Manager.
+- Chủ nhắn thẳng cho bot nào thì bot đó làm, và báo Manager nếu phạm vi hoặc tiến độ đổi.
 
 ## Cách giao việc
 
@@ -59,35 +59,35 @@ Thiếu phần nào thì người nhận hỏi lại, không tự đoán.
 ## Trao đổi và bất đồng
 
 - Mỗi luồng trao đổi chỉ bàn một vấn đề, tối đa ba lượt qua lại.
-- Sau ba lượt chưa xong, phòng chịu trách nhiệm quyết: yêu cầu là BA, giao diện là Design, kỹ thuật là DevA, chất lượng là Test. Việc liên quan nhiều phòng thì QuanLy quyết.
+- Sau ba lượt chưa xong, phòng chịu trách nhiệm quyết: yêu cầu là BA, giao diện là Designer, kỹ thuật là DevLead, chất lượng là QA. Việc liên quan nhiều phòng thì Manager quyết.
 - Phản đối phải kèm bằng chứng: file, dòng, ảnh hoặc cách làm lại lỗi.
-- Quyết định đáng nhớ gửi cho TaiLieu ghi vào `4-quyet-dinh.md`.
+- Quyết định đáng nhớ gửi cho Docs ghi vào `4-decisions.md`.
 
 ## Đường đi của một dự án
 
-1. **Tiếp nhận.** QuanLy tạo hồ sơ dự án từ `du-an/_mau`.
-2. **BA phân tích** và viết `1-yeu-cau.md`.
-3. **Họp khởi động.** Design, DevA và Test mỗi bên hỏi BA tối đa ba câu. BA sửa tài liệu.
+1. **Tiếp nhận.** Manager tạo hồ sơ dự án từ `projects/_template`.
+2. **BA phân tích** và viết `1-requirements.md`.
+3. **Họp khởi động.** Designer, DevLead và QA mỗi bên hỏi BA tối đa ba câu. BA sửa tài liệu.
 4. **Cổng ①: Chủ duyệt yêu cầu.**
-5. **Design** làm giao diện, nếu dự án có giao diện.
+5. **Designer** làm giao diện, nếu dự án có giao diện.
 6. **Cổng ②: Chủ duyệt giao diện.**
-7. **Chia việc.** DevA đề xuất danh sách, QuanLy ghi vào `2-tien-do.md`. Test viết test case.
+7. **Chia việc.** DevLead đề xuất danh sách, Manager ghi vào `2-progress.md`. QA viết test case.
 8. **Làm từng việc** theo vòng bên dưới.
 9. **Test lại toàn bộ** trên nhánh công ty.
-10. **Cổng ③: Chủ duyệt phát hành.** Sau đó QuanLy deploy và kiểm tra.
+10. **Cổng ③: Chủ duyệt phát hành.** Sau đó Manager deploy và kiểm tra.
 
 Không qua cổng nào khi Chủ chưa trả lời. Im lặng không phải là đồng ý.
 
 ### Vòng của một việc
 
 ```text
-Dev làm → máy kiểm tra → dev kia review → Test chạy test case
-→ người dùng ảo dùng thử → TaiLieu cập nhật → DevA gộp vào nhánh công ty
+Dev làm → máy kiểm tra → dev kia review → QA chạy test case
+→ người dùng ảo dùng thử → Docs cập nhật → DevLead gộp vào nhánh công ty
 ```
 
-- Mỗi việc một worktree và một nhánh riêng, tách từ nhánh công ty `cong-ty/<phiên bản>`.
+- Mỗi việc một worktree và một nhánh riêng, tách từ nhánh công ty `company/<phiên bản>`.
 - Không ai tự duyệt code của mình.
-- Test hỏng thì quay lại dev. QuanLy tăng cột "Lần hỏng" trong `2-tien-do.md`.
+- Test hỏng thì quay lại dev. Manager tăng cột "Lần hỏng" trong `2-progress.md`.
 - **Hỏng lần thứ ba thì dừng việc đó và hỏi Chủ.** Đọc cột "Lần hỏng" trước khi giao sửa, không dựa vào trí nhớ.
 - Dev cho rằng test case sai thì BA phân xử, một lần cho mỗi test case.
 
@@ -95,22 +95,22 @@ Dev làm → máy kiểm tra → dev kia review → Test chạy test case
 
 | File trong hồ sơ dự án | Người ghi |
 |---|---|
-| `0-du-an.md`, `2-tien-do.md` | QuanLy |
-| `1-yeu-cau.md` | BA |
-| `design/` | Design |
-| `3-test-case.md` | Test |
-| `4-quyet-dinh.md` | TaiLieu |
-| `tai-lieu-goc/` | Chỉ Chủ. Bot chỉ đọc |
+| `0-project.md`, `2-progress.md` | Manager |
+| `1-requirements.md` | BA |
+| `design/` | Designer |
+| `3-test-cases.md` | QA |
+| `4-decisions.md` | Docs |
+| `source-docs/` | Chỉ Chủ. Bot chỉ đọc |
 
-Muốn đổi file của phòng khác thì nhắn phòng đó. Code của dự án: chỉ dev và worker của dev sửa; TaiLieu chỉ sửa tài liệu trong repo.
+Muốn đổi file của phòng khác thì nhắn phòng đó. Code của dự án: chỉ dev và worker của dev sửa; Docs chỉ sửa tài liệu trong repo.
 
-**Không bot nào sửa `QUY-TRINH.md`, `bots/` và `vai-phu/`.** Thấy cần đổi thì đề xuất với QuanLy để hỏi Chủ.
+**Không bot nào sửa `WORKFLOW.md`, `bots/` và `helpers/`.** Thấy cần đổi thì đề xuất với Manager để hỏi Chủ.
 
 ## Nhiều dự án cùng lúc
 
 - Mỗi dự án có hồ sơ, nhóm chat và nhánh riêng. Không mang nội dung dự án này sang dự án kia.
 - Toàn công ty tối đa **3 worker** chạy cùng lúc, giảm còn **2** khi máy ảo Android đang bật.
-- Mỗi dự án làm một việc một lúc. DevA và DevB được làm hai phần của cùng việc đó nếu không đụng cùng file.
+- Mỗi dự án làm một việc một lúc. DevLead và Developer được làm hai phần của cùng việc đó nếu không đụng cùng file.
 - Hết chỗ thì xếp hàng. Dự án Chủ đánh dấu ưu tiên đi trước.
 
 ## An toàn

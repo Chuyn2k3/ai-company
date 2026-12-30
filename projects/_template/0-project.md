@@ -4,7 +4,7 @@
 - **Loại:** web | mobile | backend | desktop | game | dòng lệnh
 - **Repo trong Orca:**
 - **Nhánh gốc:**
-- **Nhánh công ty:** cong-ty/<phiên bản>
+- **Nhánh công ty:** company/<phiên bản>
 - **Ưu tiên:** thường | cao
 
 ## Lệnh

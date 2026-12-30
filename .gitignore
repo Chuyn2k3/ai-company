@@ -1,4 +1,4 @@
 # Hồ sơ dự án có thể chứa tài liệu của khách: chỉ để trên máy
-/du-an/*
-!/du-an/_mau/
+/projects/*
+!/projects/_template/
 .env*
