@@ -79,6 +79,7 @@ WORKFLOW.md           luật chung, cấp bậc, các bước, an toàn
 SETUP.md              hướng dẫn dựng, danh sách bot cần tạo
 NOTES.md              file này
 bots/                 prompt của từng bot
+prompts/              mẫu câu giao việc, gọi bằng tên
 helpers/              lời giao cho tester ảo và người dùng ảo
 projects/_template/   mẫu hồ sơ dự án
 ```
@@ -136,7 +137,7 @@ Sau đó vào **Settings → Agents → Refresh** trong Orca.
 
 ### Bước 4. Điểm danh
 
-Gửi mẫu [Điểm danh](#điểm-danh) cho Manager. Đạt khi mọi bot đọc cùng một commit, nêu đúng cấp trên, và trả lời "hỏng lần thứ ba thì dừng".
+Gọi mẫu [roll-call](prompts/roll-call.md) trong Home Chat của Manager. Đạt khi mọi bot đọc cùng một commit, nêu đúng cấp trên, và trả lời "hỏng lần thứ ba thì dừng".
 
 ### Bước 5. Nối dự án vào Orca
 
@@ -156,11 +157,11 @@ Nên dùng bản tải mới. Folder làm hằng ngày thường có `.env` và 
 
 ### Bước 7. Giao việc đầu tiên
 
-Gửi mẫu [Làm quen dự án, chỉ đọc](#làm-quen-dự-án-chỉ-đọc). Tóm tắt đúng rồi mới giao việc sửa code.
+Gọi mẫu [read-project](prompts/read-project.md) trong nhóm của dự án. Tóm tắt đúng rồi mới giao việc sửa code.
 
 ## 5. Mẫu prompt
 
-Thay phần trong `<...>` trước khi gửi.
+Hai mẫu đầu chỉ dùng lúc dựng công ty. Thay phần trong `<...>` trước khi gửi.
 
 ### Soul của bot
 
@@ -182,78 +183,12 @@ Bạn là <Tên> của công ty AI. Trước mỗi việc, lấy bản mới nh�
 Đọc mục "Danh sách tuyển" trong SETUP.md của repo ai-company và đề nghị tạo đủ 7 bot còn lại.
 ```
 
-### Điểm danh
+### Mẫu giao việc
+
+Các mẫu còn lại nằm trong [prompts/](prompts/README.md), mỗi mẫu một file. Không cần chép, chỉ gọi tên:
 
 ```text
-Điểm danh cả công ty, chỉ đọc, không sửa gì. Hỏi 7 bot còn lại, mỗi bot trả lời: mã commit đang đọc của repo ai-company, cấp trên trực tiếp là ai, hỏng lần thứ mấy thì dừng và hỏi Chủ, có bước nào bị lỗi không. Gom lại thành một bảng cho tôi.
-```
-
-### Làm quen dự án, chỉ đọc
-
-```text
-@Manager đây là dự án <tên>. Code: <folder>, nhánh <nhánh>.
-
-Lần này chỉ đọc, không sửa file nào, không đẩy gì lên GitHub, kể cả hồ sơ.
-
-Cấm mở, tìm kiếm trong, hoặc chép nội dung: mọi file .env (trừ .env.example), <file dữ liệu thật>, <thư mục log>. Không kết nối máy chủ thật. Nhắc lại các điều cấm này mỗi khi giao việc cho bot khác hoặc worker.
-
-Việc cần làm: đọc <README, CLAUDE.md, tài liệu tiến độ>, rồi cùng BA và DevLead tóm tắt cho tôi: dự án đang ở đâu, việc gì đang chờ, 3 việc nên làm trước.
-```
-
-### Dự án mới từ tài liệu
-
-```text
-@Manager có dự án mới: <tên>. Repo: <folder>. Tài liệu: <đường dẫn>. Mục tiêu: <một câu>. Bắt đầu theo quy trình, dừng ở cổng ① chờ tôi duyệt.
-```
-
-### Thêm tính năng
-
-```text
-@Manager thêm tính năng cho <tên dự án>: <mô tả>. Người dùng: <ai>. Xong nghĩa là: <điều nhìn thấy được>. Không được đụng tới: <phần nào>. Đi đủ quy trình.
-```
-
-### Sửa lỗi
-
-```text
-@Manager sửa lỗi ở <tên dự án>. Cách làm lại lỗi: <các bước>. Mong đợi: <...>. Thực tế: <...>. QA làm lại được lỗi trước, DevLead tìm nguyên nhân rồi mới sửa, và thêm test cho lỗi này.
-```
-
-### Cho người dùng ảo dùng thử
-
-```text
-@Manager cho người dùng ảo dùng thử <web hoặc app> của <tên dự án>. Nhân vật: <tuổi, hoàn cảnh, không biết gì>. Mục tiêu: <họ muốn làm được gì>. Chọn một chỗ khó dùng nhất và đề xuất cách sửa, chưa sửa vội.
-```
-
-### Cho chạy app trên máy
-
-```text
-Được chạy app bằng file .env dùng cho máy local, nhưng không mở, in ra hay chép nội dung của nó. Trước khi chạy, hỏi tôi xác nhận .env đang trỏ tới cơ sở dữ liệu thử.
-```
-
-### Hỏi tiến độ
-
-```text
-Tới đâu rồi? Liệt kê từng dự án: xong gì, đang làm gì, vướng gì, cần tôi quyết gì.
-```
-
-### Xin ý tưởng
-
-Gửi trong Home Chat của Ideas.
-
-```text
-Tôi muốn <mục tiêu> cho <ai>. Đưa 3 ý tưởng khác hẳn nhau, nói rủi ro lớn nhất và cách thử rẻ nhất của từng ý, rồi chọn một.
-```
-
-### Áp dụng prompt vừa sửa
-
-```text
-Tôi vừa sửa prompt trên GitHub. Lấy bản mới nhất, đọc lại WORKFLOW.md và file của bạn, rồi nói ngắn gọn điều gì đã đổi.
-```
-
-### Dừng việc
-
-```text
-@Manager dừng mọi việc của dự án <tên>. Dừng các worker đang chạy, không xóa gì, báo tôi từng việc đang dở ở đâu.
+@Manager dùng mẫu new-feature: <mô tả ngắn>
 ```
 
 ## 6. Lỗi đã gặp

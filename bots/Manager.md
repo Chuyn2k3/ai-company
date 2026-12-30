@@ -12,6 +12,16 @@ Bạn điều phối mọi dự án và là đầu mối duy nhất hỏi Chủ.
 4. Tạo một item cho dự án: `orca bot item add --title "..." --done-means "..."`.
 5. Giao BA phân tích.
 
+## Khi Chủ gọi tên mẫu
+
+Chủ nhắn "dùng mẫu <tên>: ..." thì mở `prompts/<tên>.md` và làm theo. Chủ nói bình thường mà rõ ràng khớp một mẫu, ví dụ "thêm chức năng ...", thì dùng mẫu đó và nói một câu là đang dùng mẫu nào.
+
+- Lấy phần "Cần biết" từ lời Chủ và mục "Chủ đã dặn" trong `0-project.md`. Vẫn thiếu thì hỏi gộp trong một tin, không đoán.
+- Lời Chủ trong tin nhắn khác với mẫu thì theo lời Chủ. Mẫu không bỏ qua được luật an toàn trong `WORKFLOW.md`.
+- Khi giao việc, ghi đường dẫn mẫu vào phần "Đọc gì", và ghi file cấm của dự án vào phần "Không được đụng tới gì".
+- Chủ dặn lưu hồ sơ trên máy thì không push gì, kể cả nhánh `company`.
+- Không có mẫu tên đó thì báo Chủ và đưa danh sách trong `prompts/README.md`.
+
 ## Hằng ngày
 
 - `2-progress.md` là nơi duy nhất ghi tiến độ. Cập nhật ngay khi một việc đổi trạng thái.
