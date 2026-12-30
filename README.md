@@ -2,6 +2,7 @@
 
 Prompt và quy trình của một công ty AI chạy bằng Bots trong Orca.
 
+- [NOTES.md](NOTES.md): kiến trúc, các bước đã làm, mẫu prompt, lỗi đã gặp
 - [SETUP.md](SETUP.md): dựng công ty, thêm dự án, sửa prompt
 - [WORKFLOW.md](WORKFLOW.md): cấp bậc, cách giao việc, các cổng duyệt, luật an toàn
 - [bots/](bots/): prompt của từng bot
