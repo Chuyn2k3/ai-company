@@ -83,11 +83,13 @@ Trên máy, mỗi dự án có một thư mục hồ sơ: `$HOME/ai-company/proj
 | Designer | `design/` | Mockup HTML, `guide.md` |
 | QA | `3-test-cases.md` | Test case và kết quả |
 | Docs | `4-decisions.md` | Quyết định, ai quyết, vì sao |
+| Ideas | `5-ideas.md` | Ý tưởng, ý nào được chọn, vì sao |
 | Chủ | `source-docs/` | Tài liệu gốc của khách. Bot chỉ đọc |
 
 - Theo quy trình, thư mục này là nhánh `company` trong repo của dự án. Manager đẩy nhánh đó lên GitHub khi repo riêng tư, trừ khi Chủ dặn lưu trên máy.
 - Hướng dẫn và changelog của sản phẩm do Docs viết thẳng trong repo code.
-- Ý tưởng của Ideas và các bản tóm tắt chỉ nằm trong nhóm chat, trừ khi Chủ bảo lưu ra file.
+- Bot làm xong tài liệu thì vừa lưu file, vừa dán vào đoạn chat dự án của nó. Muốn đọc tài liệu của BA thì mở đoạn chat mang tên dự án của BA. Chat chỉ có trên máy đang dùng, còn file thì sang máy khác được.
+- Câu trả lời ngắn và tóm tắt chỉ nằm trong chat.
 - Trí nhớ riêng của bot nằm ở `$HOME/.orca/bots/<bot>/`, không lên GitHub.
 
 ### Cấu trúc repo này

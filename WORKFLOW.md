@@ -140,9 +140,22 @@ Dev làm → máy kiểm tra → dev kia review → QA chạy test case
 | `design/` | Designer |
 | `3-test-cases.md` | QA |
 | `4-decisions.md` | Docs |
+| `5-ideas.md` | Ideas |
 | `source-docs/` | Chỉ Chủ. Bot chỉ đọc |
 
 Muốn đổi file của phòng khác thì nhắn phòng đó. Code của dự án: chỉ dev và worker của dev sửa; Docs chỉ sửa tài liệu trong repo.
+
+## Tài liệu làm xong để ở đâu
+
+Trong nhóm của dự án, mỗi bot có một đoạn chat riêng mang tên dự án đó. Làm ra hoặc sửa tài liệu (yêu cầu, phương án, ý tưởng, thiết kế, test case, quyết định) thì luôn làm đủ hai việc, Chủ không cần dặn:
+
+1. **Lưu file** của mình trong hồ sơ dự án, theo bảng ở trên. Chưa có hồ sơ thì nhờ Manager mở trước.
+2. **Dán vào đoạn chat dự án của mình** toàn bộ nội dung mới, kèm đường dẫn đầy đủ của file. Sửa file cũ thì chỉ dán phần đã đổi. HTML, ảnh và bảng tính thì chỉ gửi đường dẫn.
+
+- Tin báo cho người giao việc chỉ cần đường dẫn và vài dòng tóm tắt, không dán lại cả tài liệu.
+- Dự án có sẵn tài liệu riêng thì tài liệu mới của bot vẫn lưu trong hồ sơ và ghi đường dẫn tới tài liệu cũ. Không sửa tài liệu cũ khi chưa được giao.
+- Câu hỏi nhanh, điểm danh và tóm tắt ngắn thì chỉ trả lời trong chat, không tạo file.
+- Chủ dặn "chỉ đọc" hoặc "không lưu file" thì theo lời Chủ.
 
 **Không bot nào sửa `WORKFLOW.md`, `bots/` và `helpers/`.** Thấy cần đổi thì đề xuất với Manager để hỏi Chủ.
 

@@ -54,7 +54,7 @@ gh repo clone <chủ>/<repo> <folder>
 orca repo add --path <folder>
 ```
 
-3. **Tạo nhóm chat** mang tên dự án ở mục **Bots** → **+**, thêm các bot. `Ideas` không cần vào nhóm.
+3. **Tạo nhóm chat** mang tên dự án ở mục **Bots** → **+**, thêm cả 8 bot. Bot nào ở trong nhóm mới có đoạn chat riêng của dự án.
 4. **Nhắn trong nhóm:**
 
 ```text
