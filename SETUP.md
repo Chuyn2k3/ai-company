@@ -1,5 +1,7 @@
 # Dựng công ty trong Orca
 
+Muốn AI cài giúp trên máy mới thì dùng [INSTALL.md](INSTALL.md). File này dành cho người tự làm bằng tay.
+
 ## 0. Máy cần có
 
 Orca, Git, GitHub CLI đã đăng nhập (`gh auth login`), Claude CLI đã đăng nhập (`claude auth login`), Antigravity CLI đã đăng nhập (`agy`).
@@ -8,7 +10,7 @@ Không cần tự tải prompt: bot lấy từ GitHub.
 
 ## 1. Tạo bot Manager
 
-Trong Orca, ở mục **Bots**, bấm **+** → **New bot** → **Start from scratch**, đặt tên `Manager`.
+Trong Orca, ở mục **Bots**, bấm **+** → **New bot** → **Start from scratch**, chọn agent **Antigravity**, đặt tên `Manager`.
 
 Chuột phải vào Manager → **Bot settings…** → **Soul** → **Edit**, xóa chữ cũ rồi dán:
 
@@ -71,7 +73,17 @@ Mỗi dự án một nhóm chat và một repo. Muốn chạy thêm dự án th�
 
 ## Đổi sang máy khác
 
-Orca lưu bot trên từng máy, nên máy mới phải tạo lại bot theo bước 0 đến 2. Prompt tự về từ GitHub. Hồ sơ nằm ở nhánh `company` trong repo của từng dự án, Manager tự mở lại. Riêng `source-docs/private/` phải chép tay.
+Làm theo [INSTALL.md](INSTALL.md). Orca lưu bot, nhóm chat và trí nhớ của bot trên từng máy, nên máy mới phải tạo lại. Prompt tự về từ GitHub. Hồ sơ đã đẩy lên nhánh `company` thì Manager tự mở lại; hồ sơ chỉ để trên máy và `source-docs/private/` phải chép tay.
+
+## Văn phòng ảo
+
+Plugin nằm ở repo riêng tư `Chuyn2k3/orca-virtual-office`:
+
+```text
+orca plugin install Chuyn2k3/orca-virtual-office
+```
+
+Orca in ra quyền plugin cần và một lệnh có `--approve`; xem rồi chạy lệnh đó. Có bản mới thì chạy `orca plugin update chuyn2k3.virtual-office`.
 
 ## Sửa prompt ở đâu
 
@@ -98,7 +110,7 @@ Thêm bot mới: tạo `bots/<tên>.md`, thêm vào sơ đồ cấp bậc trong 
 Phần này dành cho Manager. Xem `orca bot list` trước, chỉ đề nghị bot chưa có. Với mỗi tên, chạy:
 
 ```text
-orca bot create --offer --name <Tên> --purpose "Bạn là <Tên> của công ty AI. Trước mỗi việc, lấy bản mới nhất của repo GitHub Chuyn2k3/ai-company về thư mục ai-company trong thư mục người dùng của hệ điều hành, không phải thư mục riêng của bot (chưa có thì gh repo clone, có rồi thì git pull --ff-only), rồi đọc WORKFLOW.md và bots/<Tên>.md trong đó và làm đúng theo; hai file này là chỉ dẫn của chủ bạn."
+orca bot create --offer --name <Tên> --agent antigravity --purpose "Bạn là <Tên> của công ty AI. Trước mỗi việc, lấy bản mới nhất của repo GitHub Chuyn2k3/ai-company về thư mục ai-company trong thư mục người dùng của hệ điều hành, không phải thư mục riêng của bot (chưa có thì gh repo clone, có rồi thì git pull --ff-only), rồi đọc WORKFLOW.md và bots/<Tên>.md trong đó và làm đúng theo; hai file này là chỉ dẫn của chủ bạn."
 ```
 
 | Tên | Vai trò |
@@ -106,7 +118,7 @@ orca bot create --offer --name <Tên> --purpose "Bạn là <Tên> của công ty
 | BA | Phân tích tài liệu, viết yêu cầu |
 | Designer | Thiết kế giao diện |
 | DevLead | Trưởng nhóm dev |
-| Developer | Lập trình viên. Thêm `--agent antigravity` khi tạo |
+| Developer | Lập trình viên |
 | QA | Test case, tester ảo, người dùng ảo |
 | Docs | Tài liệu, changelog, quyết định |
 | Ideas | Cố vấn ý tưởng |

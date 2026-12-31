@@ -1,6 +1,6 @@
 # Ghi chú: công ty AI chạy trên Orca
 
-Cập nhật: 2026-12-30.
+Cập nhật: 2026-12-31.
 
 File này ghi lại cách công ty được dựng, vì sao dựng như vậy, và các câu lệnh dùng lại được. Luật mà bot phải theo nằm ở [WORKFLOW.md](WORKFLOW.md); file này dành cho người.
 
@@ -38,16 +38,16 @@ Ideas: cố vấn, chỉ làm khi được hỏi
 
 | Bot | Việc chính | Chạy bằng |
 |---|---|---|
-| Manager | Giao việc, theo dõi tiến độ, hỏi Chủ, chốt phát hành | Claude |
-| BA | Đọc tài liệu, viết yêu cầu | Claude |
-| Designer | Mockup và hướng dẫn giao diện | Claude |
-| DevLead | Chia việc, code, review, gộp code | Claude |
+| Manager | Giao việc, theo dõi tiến độ, hỏi Chủ, chốt phát hành | Antigravity |
+| BA | Đọc tài liệu, viết yêu cầu | Antigravity |
+| Designer | Mockup và hướng dẫn giao diện | Antigravity |
+| DevLead | Chia việc, code, review, gộp code | Antigravity |
 | Developer | Code, review chéo với DevLead | Antigravity |
-| QA | Viết test case, điều khiển tester ảo và người dùng ảo | Claude |
-| Docs | Tài liệu, changelog, quyết định | Claude |
-| Ideas | Góp ý tưởng | Claude |
+| QA | Viết test case, điều khiển tester ảo và người dùng ảo | Antigravity |
+| Docs | Tài liệu, changelog, quyết định | Antigravity |
+| Ideas | Góp ý tưởng | Antigravity |
 
-DevLead và Developer dùng hai AI khác nhau để dễ bắt lỗi của nhau khi review.
+Lúc đầu 7 bot chạy bằng Claude. Chủ đã chuyển cả 8 bot sang Antigravity. Worker viết code do DevLead gọi vẫn chạy bằng Claude, theo `bots/DevLead.md`, nên máy vẫn cần Claude CLI.
 
 ### Bot lấy prompt thế nào
 
@@ -72,11 +72,30 @@ Nhờ vậy prompt chỉ có một bản chính trên GitHub. Sửa trên GitHub
 - Hồ sơ dự án (yêu cầu, tiến độ, test case, quyết định) nằm ở nhánh `company` trong repo của dự án đó. Manager được tự đẩy riêng nhánh này khi repo ở chế độ riêng tư.
 - Không muốn đưa gì lên mạng thì ghi trong câu giao việc: "không đẩy gì lên GitHub, kể cả hồ sơ".
 
+### Tài liệu bot làm ra
+
+Trên máy, mỗi dự án có một thư mục hồ sơ: `$HOME/ai-company/projects/<tên>/`. Trên Windows là `C:\Users\<bạn>\ai-company\projects\<tên>\`.
+
+| Ai làm ra | File | Có gì |
+|---|---|---|
+| Manager | `0-project.md`, `2-progress.md` | Thông tin dự án, tiến độ, số lần hỏng |
+| BA | `1-requirements.md` | Yêu cầu, phương án, tiêu chí nghiệm thu |
+| Designer | `design/` | Mockup HTML, `guide.md` |
+| QA | `3-test-cases.md` | Test case và kết quả |
+| Docs | `4-decisions.md` | Quyết định, ai quyết, vì sao |
+| Chủ | `source-docs/` | Tài liệu gốc của khách. Bot chỉ đọc |
+
+- Theo quy trình, thư mục này là nhánh `company` trong repo của dự án. Manager đẩy nhánh đó lên GitHub khi repo riêng tư, trừ khi Chủ dặn lưu trên máy.
+- Hướng dẫn và changelog của sản phẩm do Docs viết thẳng trong repo code.
+- Ý tưởng của Ideas và các bản tóm tắt chỉ nằm trong nhóm chat, trừ khi Chủ bảo lưu ra file.
+- Trí nhớ riêng của bot nằm ở `$HOME/.orca/bots/<bot>/`, không lên GitHub.
+
 ### Cấu trúc repo này
 
 ```text
 WORKFLOW.md           luật chung, cấp bậc, các bước, an toàn
-SETUP.md              hướng dẫn dựng, danh sách bot cần tạo
+INSTALL.md            cài trên máy mới, viết cho AI làm theo
+SETUP.md              hướng dẫn dựng bằng tay, danh sách bot cần tạo
 NOTES.md              file này
 bots/                 prompt của từng bot
 prompts/              mẫu câu giao việc, gọi bằng tên
@@ -125,7 +144,7 @@ Sau đó vào **Settings → Agents → Refresh** trong Orca.
 
 ### Bước 2. Tạo bot Manager
 
-1. **Bots → + → New bot → Start from scratch**, agent Claude, tên `Manager`.
+1. **Bots → + → New bot → Start from scratch**, agent Antigravity, tên `Manager`.
 2. Chuột phải vào Manager → **Bot settings… → Soul → Edit**.
 3. Xóa chữ cũ, dán mẫu [Soul của bot](#soul-của-bot).
 
@@ -226,19 +245,17 @@ Các mẫu còn lại nằm trong [prompts/](prompts/README.md), mỗi mẫu m�
 - Đủ 8 bot, đúng agent, đúng Soul.
 - Cả 8 bot lấy được prompt từ GitHub, và Manager hỏi được 7 bot còn lại.
 - Đã nối dự án đầu tiên là Dr Mayday, nhóm chat đủ 8 bot.
+- Dr Mayday đã xong việc chỉ đọc đầu tiên. Bản tóm tắt nằm trong nhóm chat; máy chưa có thư mục hồ sơ `projects/` cho dự án này.
+- Văn phòng ảo đã chạy trong Orca, repo riêng tư `Chuyn2k3/orca-virtual-office`.
 
 **Chưa kiểm tra:** chưa có việc nào đi trọn quy trình từ yêu cầu tới phát hành. Review chéo, người dùng ảo, nhánh hồ sơ `company` và chạy nhiều dự án cùng lúc mới có trong prompt.
 
 **Việc tiếp theo:**
 
-1. Cho Dr Mayday chạy việc chỉ đọc đầu tiên.
-2. Chạy trọn vòng một việc nhỏ, rồi sửa prompt theo những gì thấy được.
-3. Đo RAM, sau đó thử dự án thứ hai.
-4. Làm plugin văn phòng ảo: mỗi dự án một phòng, mỗi bot một bàn, chỉ xem chứ không điều khiển bot.
+1. Chạy trọn vòng một việc nhỏ, rồi sửa prompt theo những gì thấy được.
+2. Đo RAM, sau đó thử dự án thứ hai.
+3. Thử [INSTALL.md](INSTALL.md) trên một máy thứ hai.
 
 ## 10. Đổi sang máy khác
 
-1. Làm lại bước 1 ở trên.
-2. Tạo lại 8 bot theo bước 2 và 3, vì Orca lưu bot theo từng máy. Prompt tự về từ GitHub.
-3. Nối lại dự án và tạo lại nhóm chat.
-4. Hồ sơ đã đẩy lên nhánh `company` thì Manager tự mở lại. Hồ sơ để trên máy và `source-docs/private/` phải chép tay.
+Làm theo [INSTALL.md](INSTALL.md). File đó có câu để dán cho AI trên máy mới, các bước cài, và danh sách những thứ phải chép tay.
